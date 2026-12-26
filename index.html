@@ -172,7 +172,7 @@
 <div id="lobbyModal" class="overlay">
   <div class="card">
     <div class="title">SHADOW ECHO</div>
-    <div class="subtitle">Neon Arcade • Paradox Pulse • Echo Bazaar</div>
+    <div class="subtitle">Neon Arcade • Paradox Pulse • Echo Bazaar • v2.0</div>
 
     <div class="row between">
       <div class="pill coin-pill">Coins: <span id="lobbyCoins">0</span></div>
@@ -637,6 +637,7 @@
 
   window.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
+    if (e.target.tagName === "INPUT" && e.target.type === "text" || e.target.id === "playerName") return;
     keys[k] = true;
     if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)) e.preventDefault();
     if (k === "p" || k === "escape") {
@@ -675,7 +676,7 @@
 
     if (state === "lobby") {
       bgEchoes.forEach(b => {
-        b.x += b.vx; b.y += b.vy;
+        b.x += b.vx * dt * 60; b.y += b.vy * dt * 60;
         if (b.x < 0 || b.x > W) b.vx *= -1;
         if (b.y < 0 || b.y > H) b.vy *= -1;
         ctx.beginPath();
@@ -799,6 +800,11 @@
         const d = Math.hypot(player.x - h.x, player.y - h.y);
         if (d < player.r + h.r - 3 && freezeTimer <= 0) {
           if (shieldCharges > 0) { shieldCharges--; freezeTimer = 1.0; burst(player.x, player.y, "#34d399", 16); }
+          else if (secondChanceActive) {
+            secondChanceActive = false; freezeTimer = 2.0;
+            hazards = hazards.filter(x => x !== h);
+            burst(player.x, player.y, "#ffd166", 24); beep(420, 0.2, "triangle"); break;
+          }
           else { endGame(); break; }
         }
       }
@@ -871,7 +877,7 @@
     // Particles
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
-      p.x += p.vx; p.y += p.vy; p.life -= dt * 2;
+      p.x += p.vx * dt * 60; p.y += p.vy * dt * 60; p.life -= dt * 2;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
       ctx.globalAlpha = p.life;
       ctx.fillStyle = p.color;
