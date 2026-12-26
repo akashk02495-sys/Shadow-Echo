@@ -1,0 +1,10 @@
+{
+  "name": "SHADOW ECHO",
+  "short_name": "ShadowEcho",
+  "description": "Neon rhythm-puzzle-stealth arcade game with Shadow Echoes, Paradox pulses, and the Echo Bazaar.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "orientation": "any"
+}
